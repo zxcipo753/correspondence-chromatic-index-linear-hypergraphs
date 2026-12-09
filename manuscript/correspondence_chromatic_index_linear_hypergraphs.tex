@@ -1,0 +1,863 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1.03in,top=.90in,bottom=.92in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,needspace,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Quantitative correspondence coloring of nearly disjoint graphs and linear hypergraphs},
+  pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Correspondence coloring and probabilistic graph theory},
+  pdfkeywords={correspondence coloring, nearly disjoint graphs, linear hypergraphs, chromatic index, 05C15, 05C65, 05D40}}
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corA}{Corollary~1A}
+\newtheorem*{corB}{Corollary~1B}
+\newtheorem*{comparison}{Endpoint comparison}
+\newcommand{\topic}[1]{\par\addvspace{.65\baselineskip}\Needspace{3.2\baselineskip}\noindent\textbf{#1.}\enspace\ignorespaces}
+\definecolor{inkblue}{HTML}{234A68}
+\definecolor{inkrust}{HTML}{8E481F}
+\title{Quantitative correspondence coloring of\\ nearly disjoint graphs and linear hypergraphs}
+\author{Qian Peng\thanks{Corresponding author.
+\href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.
+ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 10, 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+ \begin{center}
+  {\LARGE\@title\par}\vspace{.85em}
+  {\large\begin{tabular}[t]{c}\@author\end{tabular}\par}\vspace{.5em}
+  {\normalsize\@date\par}
+ \end{center}}
+\makeatother
+\begin{document}
+\maketitle
+\vspace{-.6\baselineskip}
+\begin{abstract}
+Let a graph be the union of graphs that meet pairwise in at most one vertex, with each vertex in at most
+$k$ pieces. For fixed $k\ge2$, we prove that lists of size $D+O_k(D^{1-1/k}(\log(2D))^{5/2})$ suffice for
+correspondence coloring whenever a token has at most $D$ matched neighbors in each piece. This gives the
+same bound for the correspondence chromatic index of linear hypergraphs of rank at most $k$ and maximum
+degree $D$. The proof uses a partial coloring with constant activation probability. Inclusion--exclusion
+controls the dependence between endpoint events to within $O_k(p^2/L)$ for lists of length $L$. A book of
+triangles attains this order of error.
+\end{abstract}
+\section{Color degrees in nearly disjoint graphs}\label{sec:intro}
+The edges incident to a vertex of a graph form a clique in its line graph. Two of these cliques share at
+most one vertex, and each vertex of the line graph belongs to two of them. In an ordinary list edge
+coloring, a color used at one endpoint has the same meaning on every incident edge. In a correspondence
+coloring the constraint is a matching for each pair of incident edges. Our bound depends on the number of
+such matches through each endpoint and extends to unions of arbitrary nearly disjoint pieces.
+
+All graphs and hypergraphs are finite, and graphs are simple. A hypergraph is linear if distinct
+hyperedges intersect in at most one vertex. Its rank is the maximum edge size, and its degree at a vertex
+counts incident hyperedges. A correspondence assignment has a list of tokens at each graph vertex and a
+matching, possibly empty, between the two lists at each edge. Tokens at different vertices are
+distinguished even if their names agree. The degree bounds in the statements below are integers. A
+coloring chooses one token per vertex and avoids every matched pair. Write $\chi_{\mathrm{DP}}(G)$ for the
+least integer list size that guarantees a coloring for every such assignment. Write $\log$ for the natural
+logarithm and set
+\[
+F_k(D)=D^{1-1/k}\bigl(\log(2D)\bigr)^{5/2}.
+\]
+
+\begin{theorem}\label{th:union}
+For every integer $k\ge2$ there is $C_k>0$ with the following property for every integer $D\ge1$. Let
+$G=\bigcup_{i=1}^m G_i$, with $|V(G_i)\cap V(G_j)|\le1$ for distinct indices, and with each vertex in at
+most $k$ pieces. Give $G$ any correspondence assignment. For each $i$, each $x\in V(G_i)$ and each token
+at $x$, assume that at most $D$ neighbors in $G_i$ have a token matched to it. Lists of size at least
+$D+C_kF_k(D)$ guarantee a coloring.
+\end{theorem}
+
+\begin{corA}
+Every linear hypergraph $H$ of rank at most $k$ and maximum degree at most $D\ge1$ satisfies
+$\chi'_{\mathrm{DP}}(H)\le D+C_kF_k(D)$. This includes all $k$-uniform linear hypergraphs. Here the index
+is the DP chromatic number of the graph on the hyperedges joining intersecting pairs.
+\end{corA}
+
+\begin{corB}
+For every simple graph $G$ of maximum degree at most $\Delta\ge1$,
+\[
+\chi'_{\mathrm{DP}}(G)\le\Delta+C_2F_2(\Delta),\qquad
+\chi''_{\mathrm{DP}}(G)\le\Delta+C_2F_2(\Delta)+2 .
+\]
+\end{corB}
+
+\subsection*{Previous bounds and the choice of a round}
+Kahn established asymptotic list edge colorability with $D+o(D)$ colors for bounded-rank hypergraphs of
+maximum degree $D$ and maximum codegree $o(D)$ \cite{kahn}. For ordinary lists on linear $k$-uniform
+hypergraphs, Molloy and Reed obtained the error $O_k(D^{1-1/k}\log^4D)$ \cite{mr}. Dvořák and Postle
+introduced correspondence coloring \cite{dp}. Its edge version already differs on regular bipartite
+graphs. Bernshteyn and Kostochka proved that every $d$-regular simple graph with $d\ge2$ has
+correspondence chromatic index at least $d+1$ \cite{bk}. Molloy and Postle proved the correspondence bound
+$D+o(D)$ for linear hypergraphs of fixed uniformity \cite[Theorem~10]{mp}.
+
+Kelly, Kühn and Osthus \cite[Theorems~1.3 and~5.2]{kko} proved that $(1+\varepsilon)D$ colors suffice in
+the setting of Theorem~\ref{th:union}, for each fixed membership bound $C$, each fixed $\varepsilon>0$ and
+all sufficiently large $D$. Their Theorem~1.3 treats ordinary lists, for which the color degree counts
+neighbors whose lists contain the given color. Their Definition~5.1 and Theorem~5.2 allow partial
+matchings. A matching pairs a given token with at most one token per neighbor, so their per-piece color
+degree is exactly the one used here. Real bounds $C$ and $D$ on these integer counts correspond to
+$k=\max(2,\lfloor C\rfloor)$ and $\lfloor D\rfloor$, respectively, with zero color degree immediate. For
+fixed $k$, $F_k(D)/D\to0$. Following Theorem~1.3 they ask about the error scale $D^{1-1/C}$ for $C\ge2$.
+Our estimate attains this power up to a factor $(\log(2D))^{5/2}$.
+
+Molloy and Postle \cite[Section~2.3]{mp} observe that Molloy and Reed's endpoint reserves rely on
+transitivity, since even a name reserved at both ends of an uncolored edge can be matched to a different
+name already used on an incident edge. In rank two, deleting at every raw proposal while coloring only at
+accepted proposals loses $\Theta(p^2\sqrt L)$ per round from the normalized surplus $(L-T)/\sqrt L$ near
+$T=L$, the list length. To make this loss smaller than the single-round fluctuation scale $\sqrt p$
+requires $p=o(L^{-1/3})$, and balancing the two at $p\asymp L^{-1/3}$ over order $1/p$ rounds per dyadic
+scale gives an initial surplus of order $D^{2/3}$ up to logarithms. Deleting at kept proposals and using
+private vetoes and exact hit probabilities to equalize acceptance and endpoint survival preserves the
+surplus in the product update to every order in $p$, while inclusion--exclusion bounds the whole-event
+probability error by $O_k(p^2/L)$ and permits $p=1/(100k)$.
+
+For the rank-two calculation at $T=L$, write $b_0=(1-p/L)^L$ for avoidance of raw hits at a saturated
+endpoint and $d=p(1-p/L)^{2L}$ for the probability an edge is colored. The product update with raw
+deletion has normalized surplus
+\[
+  \frac{Lb_0^2-L(1-d)b_0}{\sqrt L\,b_0}
+  =\sqrt L\,(b_0-1+d)
+  =-\left(\tfrac32+\tfrac1{2L}+O(p)\right)p^2\sqrt L.
+\]
+The expansion is uniform in $L\ge2$. The fluctuation scale above corresponds to $\sqrt{pL}$ in an
+unnormalized count. This calculation describes the cost of that particular update. The exact invariant for
+kept proposals is \eqref{eq:7}. Section~\ref{sec:examples} identifies the orders of the residual product
+error and of the list fluctuations in a single round. The log-free bound for coloring remains open.
+
+\topic{Incidence representation} Replace each vertex $x$ of $G$ by a hyperedge $e_x$ containing the
+indices of its pieces. Add private vertices of degree one to bring its size to $k$. Distinct $e_x,e_y$
+share at most one vertex, since two shared indices would put both $x$ and $y$ in the intersection of two
+pieces. Equality of two resulting edges would give two shared vertices, since $k\ge2$. Each original
+adjacency $xy$ belongs to a piece by the union assumption. Its endpoints can lie together in only that
+piece. Transfer the matching of $xy$ to $e_x,e_y$ and use an empty matching for every other intersecting
+pair. This preserves exactly the coloring constraints. The number of tokens matched to a given token
+through a piece index is its color degree there. At a private vertex this number is zero. Thus it suffices
+to color a $k$-uniform linear hypergraph with a per-token, per-endpoint cap $D$. Its geometric vertex
+degrees can be arbitrarily large.
+
+\section{A round of partial coloring}\label{sec:round}
+
+
+A board consists of the remaining hyperedges, their current lists, and the restrictions of the original
+matchings. No token in a current list is matched to an earlier permanent choice. Initially trim lists to
+the common integer length specified in Section~\ref{sec:trajectory}. Restricting matchings to these
+sublists only decreases token degrees. In a round all lists have exactly $L$ tokens. For $v\in e$ and $c$
+on $e$, let $F(e,v,c)$ be the set of pairs $(f,b_f)$ in which $f\ne e$ contains $v$ and $b_f$ is matched
+to $c$. Put $t_v(e,c)=|F(e,v,c)|$. Assume $0\le t_v(e,c)\le T\le L$ with integer $T$. If $T=0$, any
+selection works. Fix $0<p\le1/(100k)$ and write
+\[
+a=p/L,\qquad d=\tilde p=p(1-a)^{kT},\qquad b=1-dT/L .
+\]
+
+Independently on each live edge, propose no token with probability $1-p$ and propose each particular token
+with probability $a$. For a token $t=(e,c)$ let $n_t=\sum_{v\in e}t_v(e,c)$. Its $n_t$ forbidden tokens
+are on distinct other edges. This follows from the matching condition within an edge pair and linearity
+across endpoints. The proposal passes its private veto coin with probability $(1-a)^{kT-n_t}$. Keep a
+proposal if it passes and no other edge \emph{proposes} a conflicting token. These tests use the original
+raw proposals simultaneously. All kept tokens are mutually compatible and become permanent. The random
+coordinate for an edge can be its proposal together with its vector of independent veto bits. Equivalently
+generate just the bit belonging to its proposed token, conditional on that proposal. Both give
+independent, finite-valued coordinates across edges.
+
+Conditional on its own proposal a token sees no raw conflict with probability $(1-a)^{n_t}$. Thus its keep
+probability is $a(1-a)^{kT}=d/L$. At most one token on an edge can be kept, so the edge is colored with
+probability $d$. Let $q(e,v,c)$ be the probability that some member of $F(e,v,c)$ is kept. The union bound
+gives $q\le Td/L=1-b$. Independently of all edge trials and of one another, give each triple $(e,v,c)$ a
+private ghost coin with pass probability $b/(1-q)\in[b,1]$. All these parameters are deterministic
+functions of the current board. The token passes endpoint $v$ if it receives no kept hit there and its
+ghost passes. The endpoint pass probability is exactly $b$. At a padding vertex the real-hit probability
+is zero, so its single ghost passes with probability $b$.
+
+Form a hypothetical list on every edge, even an edge just colored, by requiring its token to pass every
+endpoint. For each original triple $(e,v,c)$ also form a hypothetical count $K(e,v,c)$ from the units
+$(f,b_f)\in F(e,v,c)$. Count the unit if $f$ is uncolored and $b_f$ passes every $w\in f\setminus\{v\}$.
+On retaining only uncolored edges and their hypothetical lists, the actual blocker count of every
+surviving root token is at most $K(e,v,c)$. Indeed an actual blocker must also have passed its near
+endpoint $v$. Deleting the kept edges and the tokens hit by them preserves compatibility with all
+permanent choices.
+
+A rejected proposal can veto a neighboring proposal. Only a kept proposal causes a real hit on a list. The
+private endpoint coins compensate for the difference between the upper bound on the number of possible
+hits and the probability of at least one such hit.
+
+\section{Comparison of endpoint survival events}\label{sec:events}
+
+
+A pair of matching constraints can refer to the same raw proposal. Even good control of a covariance for
+each pair of endpoints would leave the higher intersections untreated. We compare the avoidance of all
+candidate proposals with avoidance in separate copies of the round, marking one pair of candidates
+wherever the two expansions differ.
+
+\Needspace{3.5\baselineskip}For a fixed token, consider either of two families of candidate groups.
+
+\topic{List survival (I)} Use the $k$ groups $F(e,v,c)$, one for each endpoint of the target.
+
+\topic{Blocker survival (II)} Fix a unit $(f,b_f)$ with near endpoint $v$. Use the $k-1$ groups
+$F(f,w,b_f)$ for $w\ne v$, and the central group of all $L$ tokens on $f$. Avoiding a keep in the central
+group means exactly that $f$ stays uncolored.
+
+There are at most $k$ groups of size at most $L$. Different groups use disjoint sets of candidate edges,
+by linearity and the exclusion of the target from its own neighbor sets. Within an endpoint group every
+edge occurs once. Only the central group can contain different tokens on the same edge.
+
+\begin{comparison}
+Put $E_k=16k^4p^2/L$. The probability of (I), including ghosts, differs from $b^k$ by at most $E_k$. The
+probability of (II), including its far ghosts, differs from $(1-d)b^{k-1}$ by at most $E_k$.
+\end{comparison}
+
+\begin{proof} Expand the probability of no candidate keep by inclusion--exclusion. Expand also the product
+of the group avoidance probabilities, using an independent copy of the experiment for each group. Both
+expansions range over the same subsets $S$, with sign $(-1)^{|S|}$. If two central colors are selected,
+both joint moments are zero, as those colors are in the same group. In the remaining terms the selected
+candidates lie on distinct edges. Both moments contain the raw factor $a^{|S|}$ and the product of the
+selected veto probabilities. A conflict within a group annihilates both moments.
+
+For selected $i,j$ from different groups let $e_i,e_j$ be their edges. Write $i\sim j$ if these edges
+meet. For any other edge $h$, let $u_i(h)$ be its token matched to $i$, when defined. Put
+\[
+\begin{aligned}
+D_{ij}={}&\mathbf{1}_{i,j\text{ matched}}+2a\mathbf{1}_{i\sim j}\\
+&+\sum_{h\notin\{e_i,e_j\}}
+\left(a\mathbf{1}_{u_i(h)=u_j(h)\ {\rm both\ defined}}
+       +a^2\mathbf{1}_{u_i(h),u_j(h)\ {\rm both\ defined}}\right).
+\end{aligned}
+\]
+We show that the absolute difference of the two moments divided by $a^{|S|}$ is at most $\sum D_{ij}$ over
+the selected cross-group pairs. If there is a direct cross conflict, its indicator suffices since the
+normalized moments lie in $[0,1]$. Otherwise the selected proposals are mutually compatible.
+
+More explicitly, for $S_j$ the selections in group $j$, write $U_j(h)$ for the set of defined $u_i(h)$
+with $i\in S_j$, omitting candidates on $h$ itself. Let $E(S)=\{e_i:i\in S\}$ and let $\nu_i$ be token
+$i$'s veto pass probability. For a compatible selection on distinct edges the joint moment before
+normalization is exactly
+\[
+a^{|S|}\prod_{i\in S}\nu_i
+\prod_{h\notin E(S)}\left(1-a\left|\bigcup_j U_j(h)\right|\right).
+\]
+For the separated moment, apply this formula to each $S_j$ and multiply. The raw choices on the remaining
+edges are independent because only the selected proposals have been prescribed. This factorization
+enumerates necessary avoidances even if several selected candidates have the same blocker.
+
+On an unselected edge $h$, let $U_j$ be the set of its tokens forbidden by the selections in group $j$.
+Multiple candidates may forbid different tokens on $h$. Each $|U_j|\le L$, the union has size at most $L$,
+and $a\sum_j|U_j|\le kp\le1/100$. In particular the joint avoidance factor is at least $1-p$. For
+$u_j=a|U_j|$, both the joint factor and the product factor exceed or equal $1-\sum_j u_j$. The excess of
+the joint factor is at most $a\sum_{j<l}|U_j\cap U_l|$, since a token appearing in $r\ge1$ sets
+contributes $r-1\le\binom r2$. For independent Bernoulli events with probabilities $u_j$, the excess of
+the product factor is the expectation of $N-\mathbf{1}_{N>0}$, with $N$ their number of occurrences. This
+lies between zero and $\mathbb E\binom N2=\sum_{j<l}u_j u_l$. Consequently
+\[
+\left|1-a\left|\bigcup_j U_j\right|-\prod_j(1-a|U_j|)\right|
+\le a\sum_{j<l}|U_j\cap U_l|+a^2\sum_{j<l}|U_j||U_l| .
+\]
+Each intersection element has at least one witnessing candidate pair, and each ordered choice of one token
+from each of two sets has at least one corresponding pair. These give the two $h$-summands above. The
+definition of $D_{ij}$ can also count a third selected edge here, which only enlarges the upper bound.
+
+\topic{An extremal forbidden set} Equality in $|U_j(h)|\le L$ is attainable. Through one vertex put a
+target, an edge $h$, and $L$ further edges with otherwise private vertices. Match a fixed target token to
+one token on each further edge and match those designated tokens to distinct tokens on $h$. All remaining
+matchings are empty. Selecting the $L$ designated tokens realizes the bound at cap $T=L$ for $L\ge2$.
+
+On a selected edge $e_i$, its proposal is fixed in the joint experiment and in the copy of its own group.
+In each other group the copy still has its avoidance factor $1-a|U_j|$. Replacing their product by one
+costs at most $\sum_j a|U_j|$ (union bound). Charge $a$ per forbidden token to one selected candidate on
+an edge meeting $e_i$. The reverse charge on that candidate's edge can occur as well, giving at most $2a$
+per unordered cross pair. All selected veto factors are at most one. Finally, for
+$x_\alpha,y_\alpha\in[0,1]$, replacing product factors one at a time gives differences
+$(x_\alpha-y_\alpha)$ times products in $[0,1]$. Thus $|\prod x_\alpha-\prod
+y_\alpha|\le\sum|x_\alpha-y_\alpha|$. This proves the normalized estimate for every term.
+
+\topic{Summing over selections} Sum the absolute termwise errors. With two candidates marked, summing the
+raw weights for all optional remaining selections gives at most $(1+a)^{kL}\le e^{kp}\le(1-kp)^{-1}<2$.
+The exponential series is bounded termwise by the geometric series. Therefore, before the ghosts, the
+absolute difference is at most
+\begin{equation}
+2a^2\sum_{\substack{i,j\ \text{in different groups}\\ \text{unordered}}}D_{ij}. \label{eq:1}
+\end{equation}
+
+For two endpoint groups through $u,w$ of a common target, a candidate edge through $u$ omits $w$, since it
+already meets the target at $u$. Through $w$ and any given vertex of that candidate there is at most one
+hyperedge. Hence there are at most $kL$ intersecting pairs. On such a pair there are at most $kT$ edges
+where both forbidden tokens exist, so
+\[
+D_{ij}\le1+2a+kT(a+a^2)\le1+2p+kp(1+p)<2.
+\]
+For disjoint candidates a common neighbor must contain one vertex of each. Each of the at most $k^2$
+vertex pairs determines at most one hyperedge. Therefore $D_{ij}\le k^2(a+a^2)$ for each of at most $L^2$
+such pairs. The sum for these two groups is at most $L[2k+k^2(p+p^2)]$.
+
+For a central group and an endpoint group, fix the outer candidate $j$. Among the $L$ central tokens $x$
+on $f$, at most one conflicts with $j$. For each $h\ne f,e_j$ with $u_j(h)$ defined, the matching between
+$f$ and $h$ gives equality $u_x(h)=u_j(h)$ for at most one $x$. Up to $L$ central colors may have a
+defined token there. Direct conflict and equality on a third edge \emph{can hold simultaneously}, for
+example for three pairwise incident edges with identity matchings and one common color. Both charges are
+included, giving
+\[
+\sum_x D_{xj}\le1+2La+kT(a+La^2)\le1+2p+kp(1+p)<2 .
+\]
+This gives at most $2L$ per central--endpoint pair of groups. In total there are at most $\binom k2$ group
+pairs. Both bounds are at most $4k^2L$ per pair since $k\ge2$ and $p\le1$. Substitution in \eqref{eq:1},
+using $\binom k2\le k^2/2$, gives at most $4k^4p^2/L\le16k^4p^2/L$. Multiplying by the relevant
+independent ghost pass probabilities, each at most one, preserves the error bound. The corrected marginal
+products are the two claimed quantities. All counting arguments allow empty matchings and private
+endpoints. Finally $p(1-kp)\le d\le p$ by Bernoulli's inequality, so the bound is also $O_k(d^2/L)$
+uniformly.\end{proof}
+
+The same two-group calculation before ghosts also controls the covariance of the event $A_f$ that the
+central edge is colored and the event $H_w$ of a real hit on its designated token at a given endpoint.
+Complementing both indicators leaves their covariance unchanged. Thus $|\Pr(A_f\cap
+H_w)-d\Pr(H_w)|\le16k^4p^2/L$.
+
+By summing indicators, the hypothetical list size has expectation at least $Lb^k-16k^4p^2$. Each
+hypothetical count has at most $T$ units, giving expectation at most $T(1-d)b^{k-1}+16k^4p^2$ since
+$T/L\le1$. Both expectations use the original product measure on the fixed board.
+
+\section{Concentration for lists and blocker counts}\label{sec:tails}
+
+
+A kept proposal is hard to certify by revealing a few trials, since its acceptance requires the absence of
+all conflicts. A rejected proposal has a short explanation. We exploit that asymmetry by counting all
+occurrences and subtracting the excess over the number of units hit.
+
+Fix one of the two statistics. For a list, one \emph{unit} is one root token. Its raw occurrences are all
+proposals matching it and all its fired endpoint ghosts (a ghost fires when it fails to pass). For a
+blocker count a unit is $(f,b_f)$ at the near endpoint. Its raw occurrences are its own edge's proposal of
+\emph{any} color, the proposals hitting $b_f$ through a far endpoint, and its fired far ghosts. A proposal
+occurrence is successful exactly when kept. A fired ghost is always successful. Count occurrences
+separately for each unit to which they belong.
+
+Let $R$ be the total raw count, $Y$ the number of units with a success and $X=R-Y$. The statistic of
+interest equals the fixed number of units minus $Y$. A unit with $n$ raw occurrences contributes $n-1$ to
+$X$ if it has a success and $n$ otherwise. This description allows a short certificate even when
+certifying that a specific proposal was \emph{kept} would require inspecting many neighbors.
+
+Put $m_*=k+1$. Each edge trial contributes at most one raw occurrence to a list by the matching property.
+For a blocker count, all target edges $f$ contain $v$. An edge containing $v$ can only supply its own
+proposal if it is a target edge. Indeed two distinct edges through $v$ cannot meet at any far endpoint.
+For an edge outside $v$, each of its $k$ vertices lies on at most one edge of this star. Thus one proposal
+can supply at most $k$ far occurrences. Every ghost is private. Hence $R$ is a sum of independent
+coordinate contributions in $[0,m_*]$. Per unit and endpoint, the expected raw hitter count is at most
+$Ta\le p$, and the ghost firing probability is at most $1-b\le p$. There is at most one own activation of
+expectation $p$ per blocker unit. There are at most $L$ units. In particular
+\begin{equation}
+\mathbb E R\le(2k+1)pL,\qquad
+0\le X\le R\le(2k+1)L^2. \label{eq:2}
+\end{equation}
+For the deterministic bound, there are at most $kT$ external candidates, $k$ ghosts and one own occurrence per unit.
+
+Let $D$ be the original integer cap and $h=\lceil\log_2(2D)\rceil$. Throughout this section assume
+$D\ge16(k+1)$ and $1024h\le L\le2D$. Write $\mathcal A$ for the graph on current hyperedges, adjacent when
+their current matching is nonempty. Each of the $L$ tokens has at most $kT$ neighbors, so $\Delta(\mathcal
+A)\le kLT\le4kD^2$. If the original hypergraph has maximum vertex degree at most $D$, each edge also meets
+at most $k(D-1)$ other edges. The token bound applies in both settings. Use the closed ball of radius
+three in $\mathcal A$ about the root edge. All raw source edges are at distance at most two, and all
+conflict witnesses for them are in this ball. It contains at most $(1+4kD^2)^3\le D^9$ live hyperedges, by
+counting walks of length at most three and using $4k+1\le D$.
+
+Define $\Omega^*$ for this statistic by $R>8m_*L$ or by some proposing edge in the ball having more than
+$J=100h$ conflicting raw proposals \emph{within the ball}. For independent summands $r$ of $R$, convexity
+gives $e^{r/m_*}\le1+(e-1)r/m_*$. Multiplying expectations and applying Markov's inequality yields
+\[
+\Pr(R>8m_*L)\le\exp[-8L+(e-1)\mathbb E R/m_*]\le e^{-6L},
+\]
+using $(2k+1)p\le m_*$ and $e<3$. Conditional on a specified edge proposing a specified token, the number
+$V$ of its conflicts in the ball is a sum of independent Bernoulli indicators of total mean at most
+$kTa\le kp$. Therefore $\Pr(V\ge J)\le\mathbb E\binom VJ\le(kp)^J/J!$. This is at most $(e kp/J)^J$ by
+$\log(J!)\ge\int_1^J\log x\,dx$, and at most $2^{-2J}$ already from $kp\le1/100$. Averaging over the
+edge's own trial costs no factor $L$. A union bound inside the ball gives
+\begin{equation}
+\epsilon:=\Pr(\Omega^*)\le 2^{-6L}+D^9\,2^{-200h}\le D^{-100}. \label{eq:3}
+\end{equation}
+Indeed $2^h\ge2D$ and $L\ge1024h$ make the two terms at most $(2D)^{-6144}$ and $D^9(2D)^{-200}$, each at
+most $D^{-100}/2$. For $Z=R,X$, the number $M_Z=\max(1,\sup_\Omega |Z|)$ satisfies $M_Z\le(2k+1)4D^2\le
+D^3$. Thus $\epsilon\le\min(D^{-100},M_Z^{-2})$ on the entire product space.
+
+\topic{Upward certificates} Set
+\[
+s=16m_*L,\qquad c_*=m_*(J+1).
+\]
+At a fixed $\omega\notin\Omega^*$ record each source coordinate of its raw occurrences. For $R$ these
+suffice. For $X$, for every unit with no success, record also a reason for each raw failure. A failed veto
+is already fixed by the edge's own trial. Otherwise select one actual conflicting proposer's trial. A
+ghost occurrence always succeeds. One raw occurrence and at most one extra coordinate per occurrence give
+at most $2R\le s$ distinct coordinates.
+
+Let $\omega'$ be \emph{any} outcome, and let $j$ be the number of changed recorded coordinates. All
+unrecorded coordinates can change. In an old successful unit with $n$ occurrences, let $\ell$ old sources
+remain fixed. Its new contribution is at least $\ell-1$ if it has a success and at least $\ell$ if it
+loses every success. The loss from its old $n-1$ is at most $n-\ell$, even when $\ell=0$ or when extra
+occurrences appear. In an old unsuccessful unit, let $\ell$ occurrences retain both their source and their
+failure evidence. These $\ell$ distinct occurrences still fail. If the unit gains a success, that
+occurrence is distinct from all $\ell$, so its new contribution is at least $(\ell+1)-1=\ell$. If it still
+has no success, its contribution is also at least $\ell$. This covers new successes on old failed
+proposals whose witnesses have changed as well as successes on entirely new proposals.
+
+A change to one source coordinate can spoil at most $m_*$ occurrences, with multiplicity over units. When
+used as a conflict witness it can additionally spoil evidence from at most $J$ distinct old proposing
+edges, each having at most $m_*$ occurrences. These are conflicts of the \emph{old} witness proposal with
+raw sources in the ball. A witness's own veto outcome is immaterial to its blocking action. Charging each
+spoiled occurrence once or overcounting it gives
+\[
+X(\omega')\ge X(\omega)-jc_*,\qquad R(\omega')\ge R(\omega)-jm_*
+\]
+with the respective records. In particular the record works for every threshold and also for exceptional $\omega'$.
+
+\topic{The concentration inequality} Consider a finite product of probability spaces, an exceptional set
+$\Omega^*$ and a real random variable $Z$. Put $M_Z=\max(1,\sup |Z|)$ and let $s,c\ge1$. In the
+upward-certificate condition of Bruhn and Joos \cite[Theorem~12, arXiv version, pp.~15--17]{bj}, for every
+$u>0$ and every good $\omega$ there is a set $I$ of at most $s$ coordinates such that
+$Z(\omega')>Z(\omega)-u$ for each good $\omega'$ differing from $\omega$ in fewer than $u/c$ coordinates
+of $I$. Here an outcome is good if it lies outside $\Omega^*$. There is also a downward version. If
+$\Pr(\Omega^*)\le M_Z^{-2}$, then for $t>50c\sqrt{s}$ we have
+
+\begin{equation}
+\Pr(|Z-\mathbb E Z|\ge t)\le4\exp[-t^2/(16c^2s)]+4\Pr(\Omega^*). \label{eq:4}
+\end{equation}
+
+Kelly, Kühn and Osthus \cite[Theorem~3.3]{kko} state the nonnegative version with a weak-inequality
+certificate convention, which follows from the same records. Appendix~\ref{app:concentration} proves
+\eqref{eq:4} on the finite product spaces needed here, including the exceptional-set term.
+
+Take $t=100c_*\sqrt{sh}$. All trials are finite-valued, the exceptional set is measurable,
+\eqref{eq:2}--\eqref{eq:3} give the required supremum bound, $c_*\ge1$, and $t>50c_*\sqrt s$. Both $R$ and
+$X$ satisfy the strict certificate condition since $j<u/c_*$ implies $jc_*<u$. Use \eqref{eq:4} twice and
+$Y=R-X$. The triangle inequality gives
+\begin{equation}
+\Pr(|Y-\mathbb E Y|\ge2t)\le8e^{-625h}+8D^{-100}<D^{-20}. \label{eq:5}
+\end{equation}
+Here $e^{-625h}\le(2D)^{-625}$ and $16<D^{80}$. The same two-sided bound holds for the original statistic, which is a constant minus $Y$.
+
+\section{A simultaneous round and the final coloring}\label{sec:step}
+
+
+Fix $p=1/(100k)$ through Section~\ref{sec:indices}. Let $M=10^7(k+1)^4$, $H=h\lceil\sqrt h\rceil$ and define
+\begin{equation}
+B=M\lceil\sqrt L\rceil H,\qquad
+L_+=\lfloor Lb^k-B\rfloor,\qquad
+T_+=\lceil T(1-d)b^{k-1}+B\rceil . \label{eq:6}
+\end{equation}
+Let the bad events be a hypothetical list of size less than $L_+$ or a hypothetical count greater than
+$T_+$. The mean bounds in Section~\ref{sec:events} and \eqref{eq:5} give each event probability less than
+$D^{-20}$. Indeed $2t=800m_*(100h+1)\sqrt{m_*Lh}\le80800m_*^2\sqrt L\,h^{3/2}$. Since $\sqrt
+L\,h^{3/2}\ge1$ and $80800m_*^2+16k^4p^2<M$, we have $B>2t+16k^4p^2$. Crossing either rounded threshold
+therefore requires a deviation from that statistic's own mean of more than $2t$.
+
+\topic{Locality of the bad events} For a list on $e$, the private coins are its own endpoint ghosts. For
+each candidate edge at distance one its proposal and its veto decide eligibility, and its matched
+neighbors' proposals decide conflicts, at distance at most two. For a count at $(e,v,c)$, a unit $f$ is at
+distance one. Its own proposal, veto and the proposals matched to its possible choices decide whether $f$
+is colored. For each far hitter of $b_f$ at distance at most two, read that edge's proposal and veto, and
+the raw proposals on its matched neighbors, at distance at most three. The far ghosts belong to $f$. These
+are all the random inputs. Bundling trials by edge for this upper bound on supports also includes the
+relevant ghost owners. Computing their pass probabilities on the given deterministic board reads no random
+input. The bad events are defined by the actual list or count crossing its threshold. Equation
+\eqref{eq:3} is local evidence for their probabilities.
+
+Figure~\ref{fig:path} shows why distance three can matter. On a path of four consecutive edges $e,f,g,h'$,
+match only zero tokens on adjacent edges and take $L=T=2$. Let all vetoes and ghosts pass, let $e,f$ be
+idle, and let $g$ propose zero. Switching $h'$ from idle to a zero proposal changes $g$ from kept to
+rejected. This restores the possible blocker on $f$ for the root token on $e$. Both trial configurations
+have positive probability.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,every node/.style={font=\small}]
+  \foreach \x/\letter/\name in {0/e/root,2.65/f/possible blocker,5.30/g/far hitter,7.95/{h'}/raw witness}{
+    \draw[color=inkblue,line width=1.15pt] (\x,0)--++(2.65,0);
+    \node[above] at (\x+1.325,.09) {$\letter$};
+    \node[below,font=\footnotesize] at (\x+1.325,-.12) {\name};}
+  \foreach \x in {0,2.65,5.30,7.95,10.6}
+    \fill[inkblue] (\x,0) circle (2.4pt);
+  \node[above,font=\footnotesize] at (2.65,.02) {$v$};
+  \node[above,font=\footnotesize] at (5.30,.02) {$w$};
+  \draw[-{Stealth[length=2mm]},inkrust,thick] (9.20,.55) to[bend right=19] (6.85,.56);
+  \node[above,inkrust,font=\footnotesize] at (8.02,.90) {proposal can veto $g$};
+\end{tikzpicture}
+\caption{Dependence along a four-edge path. To count the token on $f$ at $v$, test whether $f$ is
+uncolored and whether its token survives at $w$, including the private ghost there. A raw proposal on $h'$
+can prevent a proposal on $g$ from being kept. The count at $e$ can therefore depend on a trial three
+steps away.}\label{fig:path}
+\end{figure}
+
+An event at any root is independent of the joint collection of events with roots farther than six away.
+There are at most $1+kL$ labels per root. If $d_{\rm dep}$ denotes the maximum dependency degree, then
+\[
+d_{\rm dep}+1\le(1+kL)(1+4kD^2)^6
+\le(2k+1)(4k+1)^6D^{13}.
+\]
+For $D\ge16(k+1)>3(4k+1)$, multiplication by $eD^{-20}$ gives a number less than one.
+
+\topic{The symmetric local lemma} We use the following finite form. If event probabilities are at most $q$
+and $e q(\delta+1)<1$ for a dependency graph of degree $\delta$, all events can be avoided. For
+$\delta\ge1$ set $x=1/(\delta+1)$. Then $q\le x(1-x)^\delta$ since $(1+1/\delta)^\delta\le e$. Induct on
+the size of a set of other events being avoided to bound each conditional event probability by $x$. In the
+conditioning set first avoid the nonneighbors, which leaves the numerator event's probability equal to its
+unconditional value. If there are $r>0$ neighbors left, dividing by their conditional avoidance
+probability costs at most $(1-x)^{-r}$ by the induction hypothesis applied to each successive factor. If
+$r=0$, independence alone suffices. The same chain rule gives positive denominators, starting with the
+empty set. Thus the probability of avoiding every event is at least $(1-x)^{\#\text{events}}>0$. For
+$\delta=0$ use independence and $q<1$ directly.
+
+Applying the lemma gives a realization satisfying all of \eqref{eq:6}. Provided $L_+>0$, discard colored
+edges and trim each remaining hypothetical list arbitrarily to exactly $L_+$. For a retained root token
+its surviving blockers form a subset of the units of $K(e,v,c)$. Further deleting tokens can only remove
+matched pairs. Thus $T_+$ bounds every surviving token at every endpoint. This constructs a new
+deterministic board. At the next round the product law and all equalizers are defined afresh on that
+board. This existence argument is uniform in graph order and iterates on the chosen deterministic boards.
+
+\topic{Coloring the remaining edges} If $T=0$, finish by any selection. If $L>32kT$ with $T\ge1$, give
+every remaining edge an independent uniform token. For each unordered matched pair on distinct edges, the
+event of choosing both has probability $L^{-2}$. At most $kLT$ such events involve any given edge, by
+summing its token degrees. Sharing one of the two edge variables gives dependency degree plus one at most
+$2kLT+1$. Since $L\ge2$,
+\[
+\frac{e(2kLT+1)}{L^2}<3\left(\frac1{16}+\frac14\right)=\frac{15}{16}<1 .
+\]
+The local lemma finishes the coloring. Every choice on the board respects earlier permanent colors.
+
+\section{The integer trajectory}\label{sec:trajectory}
+
+
+Write $\alpha=1-1/k$ and $W=(L-T)/L^\alpha$. This potential measures how much of the initial excess
+survives at a smaller scale. In fact the ideal real update preserves it exactly. With $\widehat L=Lb^k$
+and $\widehat T=T(1-d)b^{k-1}$,
+\begin{equation}
+\widehat L-\widehat T=b^{k-1}\{Lb-T(1-d)\}=b^{k-1}(L-T),
+\qquad \widehat L^\alpha=L^\alpha b^{k-1}. \label{eq:7}
+\end{equation}
+This cancellation is the reason for counting only far-endpoint deletions on a possible blocker.
+
+The following explicit constants will also settle all small values of $D$. Set
+\[
+\eta=p/(64k),\quad N=1+6400k^2=1+\eta^{-1},\quad
+J_0=8MH,\quad S=(h+1)N,\quad P=SJ_0 .
+\]
+Let $q_0=q_0(k)$ be the least integer $q\ge8$ such that
+\[
+2^q\ge128MN[k(q+2)]^3,\qquad D_0=2^{kq_0}.
+\]
+Such an integer exists and the inequality persists for every $q\ge q_0$. Indeed the ratio of successive
+cubics for $q\ge8$ is at most $(11/10)^3<3/2$, while the exponential doubles. In particular
+$D_0\ge16(k+1)$.
+
+For $D\ge D_0$ use the integer starting length
+\begin{equation}
+T_0=D,\qquad L_0=D+8P\lceil D^\alpha\rceil . \label{eq:8}
+\end{equation}
+Take $q$ with $2^{kq}\le D<2^{k(q+1)}$. Then $h+1\le k(q+1)+2\le k(q+2)$. Since $\lceil\sqrt h\rceil\le
+h$, $16P\le128MN(h+1)^3\le2^q\le D^{1/k}$. Also $\lceil D^\alpha\rceil\le2D^\alpha$. These bounds give
+$L_0\le2D$ and
+\begin{equation}
+W_0\ge 8P D^\alpha/(2D)^\alpha\ge4P. \label{eq:9}
+\end{equation}
+
+Run \eqref{eq:6} while $L\le32kT$. Every active start with $T\le L$ satisfies $d\ge(1-kp)p\ge p/2$ and
+$T/L\ge1/(32k)$. Hence $b^k\le b\le1-\eta$ and $L_+\le(1-\eta)L<L$. To count starts, partition $(1/2,2^h]$
+into the shells $(2^{j-1},2^j]$ for $0\le j\le h$. In a shell $(V/2,V]$, after an active start the
+decrease is at least $\eta V/2$. If $r$ starts there have already been seen, the first $r-1$ decreases
+have total size less than $V/2$ between the first and last starts. Descent prevents re-entry. Thus $r\le
+N$, including the current start before its update. Any positive-integer trajectory so far, starting at
+$L_0\le2D\le2^h$, has at most $S$ active starts.
+
+We prove, up to and including the terminal board,
+\begin{equation}
+0\le T_i<L_i\le2D,\qquad
+W_i\ge W_0-iJ_0,\qquad
+L_i\ge(W_0/2)^k. \label{eq:10}
+\end{equation}
+At $i=0$ these follow from \eqref{eq:8}--\eqref{eq:9} and $W_i\le L_i^{1/k}$ when $T_i\ge0$. Suppose the
+prefix is valid and its last board, indexed by $i$, is active. The preceding descent argument counts that
+board using only earlier updates, so $i+1\le S$. Consequently $W_i\ge W_0-P\ge W_0/2\ge2P$ and $W_i>J_0$.
+We have
+\[
+L_i\ge(2P)^k\ge1024h,\qquad \sqrt{L_i}\ge(2P)^{k/2}\ge2P\ge12MH .
+\]
+Indeed $2P=16M(h+1)NH\ge16Mh$ and $M\ge10^7$. In particular the concentration and locality hypotheses hold on this board.
+
+Drop the subscript temporarily. For $L\ge1$, $B+1\le3M\sqrt L\,H\le L/4$. By Bernoulli's inequality
+$b^k\ge(1-p)^k\ge1-kp=99/100$, also $b^{k-1}\ge99/100$. It follows that $L_+\ge Lb^k-(B+1)\ge L/2>0$ and
+$T_+\ge0$. The rounded numerator is bounded below by $b^{k-1}(L-T)-2(B+1)$. Its positivity must precede
+the division by an upper bound for $L_+^\alpha$. Indeed
+\[
+\frac{2(B+1)}{L^\alpha b^{k-1}}
+\le\frac{6MH}{1-kp}L^{1/2-\alpha}\le8MH=J_0<W .
+\]
+Now $L_+^\alpha\le L^\alpha b^{k-1}$ and \eqref{eq:7} give
+\[
+W_+\ge W-\frac{2(B+1)}{L^\alpha b^{k-1}}\ge W-J_0 .
+\]
+In particular $T_+<L_+$, $L_+\le2D$ and $W_+\ge W_0-(i+1)J_0\ge W_0/2$. Since $T_+\ge0$, $L_+\ge
+W_+^k\ge(W_0/2)^k$. Section~5 realizes the new parameters. This proves \eqref{eq:10} without assuming an
+invariant at an unconstructed next board. Strict descent of positive integers forces a terminal board with
+$L>32kT$, to which the final coloring lemma applies. An empty remaining board is already colored.
+
+For $1\le D<D_0$ take $L_0=32kD+1$ and $T_0=D$. The final coloring lemma applies directly in zero rounds, including when the underlying geometric degrees are large.
+
+It remains to choose the same constant for both ranges of $D$ in the stated real-valued bound. One choice is
+\[
+C_k=\max\{16384MN,\ 256k\,2^{q_0}\}.
+\]
+For $D\ge D_0$, $h\le2\log_2(2D)\le4\log(2D)$, using $\log2=\int_1^2 dx/x\ge1/2$. Since $h+1\le2h$ and
+$\lceil\sqrt h\rceil\le2\sqrt h$, \eqref{eq:8} costs at most $16P D^\alpha\le512MN h^{5/2}
+D^\alpha\le16384MN F_k(D)$. For $D<D_0$, $D^{1/k}<2^{q_0}$ and $(\log(2D))^{5/2}\ge(1/2)^{5/2}>1/8$. Hence
+$C_kF_k(D)\ge32kD\ge L_0-D$. In each branch the integer length actually proved sufficient is at most
+$D+C_kF_k(D)$. This also resolves the rounding of the chromatic indices in the corollaries.
+Theorem~\ref{th:union} now follows by the incidence representation. \hfill\(\square\)
+
+In \eqref{eq:5}, subtracting $X$ from $R$ doubles the deviation allowance and adds two tail probabilities.
+The factor $h^{3/2}$ in the debit comes from $J=100h$ and the $\sqrt h$ in the tail threshold. The shell
+count supplies the remaining factor $h$ in the stated bound.
+
+\section{The edge and total correspondence indices}\label{sec:indices}
+
+
+For a linear hypergraph $H$, make a clique on the set of incident hyperedges at each ground vertex. Their
+union is the intersection graph on the nonempty hyperedges. Include a singleton piece for each empty
+hyperedge, if present. Two such cliques have at most one common vertex since two distinct ground vertices
+belong together to at most one hyperedge. A vertex of the union belongs to at most $k$ cliques. Inside
+each clique a token has at most $\deg_H(v)-1\le D$ matched neighbors. Any partial DP cover of the
+intersection graph restricts to these pieces. The sufficient integer list length from
+Section~\ref{sec:trajectory} proves Corollary~1A. Equivalently one may first pad each short hyperedge with
+its own new vertices of degree one. This preserves all original intersections and matchings and leaves the
+degree bound valid since $D\ge1$. In conventions permitting empty hyperedges, padding represents those
+isolated line-graph vertices as well.
+
+The line graph of a simple graph is the intersection graph of its two-element edges, so Corollary~1A gives
+the edge bound for $k=2$. Its total graph $T(G)$ has vertices $V(G)\sqcup E(G)$. It joins adjacent
+original vertices, edges sharing an endpoint, and incident vertex--edge pairs. By definition
+$\chi''_{\mathrm{DP}}(G)=\chi_{\mathrm{DP}}(T(G))$. Let $s=\chi'_{\mathrm{DP}}(G)$ and $\delta$ be the
+actual maximum degree of $G$.
+
+\begin{enumerate}
+\item If $\delta\ge1$, its $\delta$ incident edges at a vertex of maximum degree form a clique in the line graph, so $s\ge\delta$ by identity matchings.
+\item In any $(s+2)$-fold total cover, greedily color the original vertices. Each already colored neighbor
+forbids at most one token, and there are at most $\delta$ such neighbors.
+\item On every edge list delete the tokens forbidden by its two chosen endpoints. At most two tokens are deleted.
+\item The restricted cover on the line graph has lists of size at least $s$ and therefore admits a coloring by the definition of $s$.
+\item Combining the choices avoids all three types of total-graph constraint, so $\chi''_{\mathrm{DP}}(G)\le s+2$.
+\end{enumerate}
+
+This proves Corollary~1B with the same $C_2$. With the convention $\chi_{\mathrm{DP}}(\varnothing)=0$, an
+edgeless graph has edge index zero and total index one if it has a vertex, zero otherwise.
+
+\section{Two sharp one-round estimates}\label{sec:examples}
+
+
+The next examples distinguish the dependence error in the product calculation from the fluctuation of a list around its own mean.
+
+\begin{theorem}\label{th:examples}
+In the random round defined in Section~\ref{sec:round}, fix $k=2$, $0<p\le1/200$ and the cap $T=L$. For
+every integer $L\ge2$ the book of $L$ triangles below has a root token whose survival probability minus
+the product of its endpoint survival probabilities is at most $-0.9\,\tilde p^2/L$, where $\tilde
+p=p(1-p/L)^{2L}$. On an edge with empty incident matchings the hypothetical list length has law
+$\operatorname{Bin}(L,(1-\tilde p)^2)$. For each fixed such $p$, each of its two one-sided deviations from
+the mean by a suitable positive constant times $\sqrt L$ has probability at least $1/64$ for all
+sufficiently large $L$.
+\end{theorem}
+
+\topic{A book of triangles} Fix $L\ge2$, $k=2$, $T=L$ and $0<p\le1/200$. Use the ordinary graph with root
+edge $e=uv$ and pages $us_i,vs_i$ for $1\le i\le L$, with all $s_i$ distinct. Give each edge $L$ tokens
+labeled $0,\ldots,L-1$. Match root zero to spoke zero on each spoke. Within each page match the two
+spoke-zero tokens. All other matchings are empty, including those between spokes of different pages
+sharing a root endpoint. The actual cap is $L$ at each root endpoint. Each spoke-zero token has two raw
+blockers. Its veto passes with probability $(1-a)^{2L-2}$. See Figure~\ref{fig:book}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,every node/.style={font=\small}]
+  \coordinate (u) at (0,0); \coordinate (v) at (5.6,0);
+  \coordinate (a) at (2.8,1.68); \coordinate (b) at (2.8,.73); \coordinate (c) at (2.8,-.94);
+  \draw[inkblue,line width=1.1pt] (u) to[out=48,in=180] (a) to[out=0,in=132] (v);
+  \draw[inkblue,line width=1.1pt] (u) to[out=23,in=180] (b) to[out=0,in=157] (v);
+  \draw[inkblue,line width=1.1pt] (u) to[out=-30,in=180] (c) to[out=0,in=210] (v);
+  \draw[inkrust,line width=1.9pt] (u)--(v);
+  \foreach \point in {u,v,a,b,c}\fill (\point) circle (2.4pt);
+  \node[left] at (u) {$u$}; \node[right] at (v) {$v$};
+  \node[above] at (a) {$s_1$}; \node[above] at (b) {$s_2$};
+  \node[below] at (c) {$s_L$};
+  \node[below,inner sep=2pt,text=inkrust] at (1.45,0) {$e$};
+\end{tikzpicture}
+\caption{The book with three representative pages shown for $L\ge3$. For $L=2$ keep the first two pages.
+On each page, token zero of each spoke is matched to zero on the other spoke and on the root $e$. Spokes
+on different pages have empty matchings. Conditioning on the root avoiding zero leaves independent pages,
+with two mutually exclusive hits in each.}\label{fig:book}
+\end{figure}
+
+A raw zero at the root prevents every spoke-zero keep. Conditional on the root avoiding zero, the two
+prospective hits in a page are mutually exclusive. Each occurs with probability
+\[
+z=a(1-a)^{2L-1}=\frac{d}{L(1-a)} .
+\]
+Only the mate's raw zero and the spoke's private veto matter after this conditioning. Distinct pages use
+disjoint remaining trials. Write $U$ for the probability one side receives no kept hit and $V$ for the
+probability neither side receives one, before ghosts. Then
+\[
+U=a+(1-a)(1-z)^L,\qquad V=a+(1-a)(1-2z)^L .
+\]
+Here $b=1-d$ and the actual defect is $(b/U)^2(V-U^2)$. Expanding gives
+\[
+V-U^2=(1-a)\big[(1-2z)^L-(1-z)^{2L}\big]
+        +a(1-a)\big[1-(1-z)^L\big]^2 .
+\]
+The difference of the two positive bases $(1-z)^2$ and $1-2z$ is $z^2$. Factoring the difference of their
+$L$th powers gives a lower bound $Lz^2(1-2z)^{L-1}$ on its magnitude. The squared bracket in the positive
+summand is at most $L^2z^2$. Since $Lz=p(1-a)^{2L-1}\le p$, Bernoulli's inequality gives
+$(1-2z)^{L-1}-aL\ge1-3p>0$. Also $b/U\ge1-p$. Consequently
+\[
+(b/U)^2(V-U^2)
+\le-\frac{d^2}{L}\frac{(b/U)^2}{1-a}(1-3p)
+\le-\frac{d^2}{L}(1-p)^2(1-3p)
+\le-\frac{9d^2}{10L}.
+\]
+The final coefficient is at least $1-5p\ge39/40$. Together with Section~\ref{sec:events} this proves the asserted order of the whole-event error already at rank two.
+
+\topic{An empty incident cover} On a rank-two edge with no incident matches and $T=L$, every endpoint
+ghost passes with probability $1-d$. The two endpoints and all different tokens have independent ghosts.
+The hypothetical length $B_L$ therefore has the binomial law with parameters $L$ and $\theta=(1-d)^2$,
+even when the edge itself is colored. A separate component can realize the global cap if desired.
+
+Here is an explicit one-sided estimate. Write $\sigma^2=L\theta(1-\theta)$. Since $d\ge(1-2p)p$,
+$1-\theta\ge d$ and $\theta\ge(1-p)^2$, we have $\sigma^2\ge v_pL$ for $v_p=(1-p)^2(1-2p)p>0$. Once
+$\sigma^2\ge1$, the centered sum $Z=B_L-\mathbb E B_L$ satisfies $\mathbb E
+Z^4\le\sigma^2+3\sigma^4\le4\sigma^4$. To see this, expand the fourth power of the sum of independent
+centered indicators. Only single fourth powers and six times the pair products of second moments survive.
+The former sum is at most $\sigma^2$ because each summand has absolute value at most one, and the latter
+sum is at most $3\sigma^4$. Hölder's inequality gives $\sigma^2\le(\mathbb E|Z|)^{2/3}(\mathbb E
+Z^4)^{1/3}$, hence $\mathbb E|Z|\ge\sigma/2$. Each of $Z_+=\max(Z,0)$ and $Z_-=\max(-Z,0)$ has expectation
+at least $\sigma/4$ since $\mathbb E Z=0$. Cauchy--Schwarz gives
+\[
+\mathbb E Z_\pm\le \sigma/8+\sigma\sqrt{\Pr(Z_\pm\ge\sigma/8)} .
+\]
+Each probability is therefore at least $1/64$. One may take $\sqrt{v_p}/8$ as the multiplier of $\sqrt L$
+for all $L\ge1/v_p$. This proves Theorem~2 for each fixed positive $p$. The fluctuation concerns the list
+in this random round. \hfill\(\square\)
+
+\appendix
+\setcounter{equation}{0}\renewcommand{\theequation}{A\arabic{equation}}
+\renewcommand{\theHequation}{appendix.A.\arabic{equation}}
+\section{The finite-product concentration bound}\label{app:concentration}
+
+We prove \eqref{eq:4} for $s,c\ge1$ from the finite convex-distance inequality of Talagrand \cite{tal},
+which we first derive by induction. This also gives the product inequality underlying the
+exceptional-outcome argument of Bruhn and Joos \cite{bj}.
+
+Let $A$ be a positive-probability set in a finite product, restricting each factor to its support. For a
+point $x$ and $y\in A$ form the vector with entries $\mathbf1_{x_i\ne y_i}$. Let $\rho(x,A)$ be the
+minimum Euclidean norm over the convex hull of all these vectors. We claim
+\begin{equation}
+\mathbb E\exp\bigl(\rho(X,A)^2/4\bigr)\le1/\Pr(A). \label{eq:A1}
+\end{equation}
+Here $X$ denotes the random product point. Induct on the number of coordinates, the zero-coordinate case
+being immediate. Use $x=(w,z)$ with $z$ the last coordinate, and write $A_z$ for the section at $z$. Let
+$a_*$ be the largest probability of any section on the first coordinates, attained at $z_*$. It is
+positive. For $r=\Pr(A_z)/a_*>0$ and $0\le\lambda\le1$, combine minimizing convex combinations for
+$(w,A_z)$ and $(w,A_{z_*})$ with weights $\lambda,1-\lambda$. The appended last coordinate is at most
+$1-\lambda$. Convexity of squared norm on the other coordinates gives
+\[
+\rho((w,z),A)^2\le
+\lambda\rho(w,A_z)^2+(1-\lambda)\rho(w,A_{z_*})^2+(1-\lambda)^2 .
+\]
+Exponentiating, taking the expectation in $w$, applying Hölder and then the induction hypothesis bounds the result by
+\[
+a_*^{-1}r^{-\lambda}\exp\bigl((1-\lambda)^2/4\bigr).
+\]
+For an empty section use just the largest section, with $\lambda=0$ and bound $a_*^{-1}e^{1/4}$.
+
+The last bound can always be made at most $(2-r)/a_*$. For $r>0$ write $u=-\log r$ and choose
+$\lambda=\max(0,1-2u)$. For $0\le u\le1/2$ the factor to bound is $\exp(u-u^2)$. The function
+$\log(2-e^{-u})-u+u^2$ vanishes at zero and has derivative
+\[
+2u-\frac{2(1-e^{-u})}{2-e^{-u}}\ge0
+\]
+because $1-e^{-u}\le u$ and $2-e^{-u}\ge1$. For $u\ge1/2$ the factor is $e^{1/4}$, already bounded at
+$u=1/2$, while $2-e^{-u}$ increases. The limit gives the bound for $r=0$ too. Average over $z$ and put
+$\bar r=\Pr(A)/a_*$. Since $\bar r(2-\bar r)\le1$, \eqref{eq:A1} follows.
+
+Suppose a real random variable $Z$ has upward $(s,c)$-certificates outside a set of probability
+$\epsilon$, in the strict sense in Section~\ref{sec:tails}. Consider two disjoint value events $A,B$, the
+values on the high event $B$ exceeding those on the low event $A$ by at least $u>0$. Denote their good
+parts by $A_g,B_g$. For each $x\in B_g$, take its certificate at threshold $u$. For every $y\in A_g$ the
+two differ on at least $u/c$ recorded coordinates. The vector equal to $1/\sqrt{s}$ on the record and zero
+elsewhere has norm at most one. Its dot product with every disagreement vector, hence with every convex
+combination of them, is at least $u/(c\sqrt s)$. Thus $\rho(x,A_g)\ge u/(c\sqrt s)$. By \eqref{eq:A1} and
+Markov,
+\[
+\Pr(A_g)\Pr(B_g)\le e^{-u^2/(4c^2s)} .
+\]
+If either good part is empty this holds directly. Restoring the exceptional points increases the left
+product by at most $\Pr(A\setminus A_g)+\Pr(B\setminus B_g)\le\epsilon$, since the events are disjoint.
+
+Choose any median $m_0$ with both closed half-lines of probability at least $1/2$. Pair the upper $u$-tail
+with $\{Z\le m_0\}$, and the lower $u$-tail with $\{Z\ge m_0\}$. With $v=c\sqrt{s}$ we get
+\[
+\Pr(|Z-m_0|\ge u)\le4e^{-u^2/(4v^2)}+4\epsilon .
+\]
+Let $M_Z=\max(1,\sup|Z|)$ and suppose $\epsilon\le M_Z^{-2}$. Integrate up to $2M_Z$, an upper bound for
+$|Z-m_0|$. The Gaussian integral here satisfies $\int_0^\infty e^{-r^2}\,dr\le1+\int_1^\infty
+e^{-r}\,dr<3/2$. It follows that
+\[
+|\mathbb E Z-m_0|\le \mathbb E|Z-m_0|\le12v+8M_Z\epsilon\le20v ,
+\]
+using $v\ge1$. For $t>50v$ a deviation of size at least $t$ from the mean implies a deviation of size at
+least $t/2$ from the median. Substitution gives \eqref{eq:4}, including both factors $4$ and the
+denominator $16c^2s$. \hfill\(\square\)
+
+\section*{Finite checks}
+The accompanying Python program evaluates the two survival probabilities on thirteen explicitly specified
+boards. For a designated token on each board it counts raw proposals by splitting the edge set in two,
+combining histograms with their multiplicities, and integrating the independent vetoes. These histograms
+account for $2\,195\,014$ proposal states. The program also checks $293\,061$ ordered perturbations of
+certificate outcomes and $19\,068$ rounded transitions over five trajectories of ranks $2,3,4,5,7$.
+Rational enclosures determine each floor and ceiling. The estimates for all boards and all integer
+parameters are proved in Sections~\ref{sec:events}--\ref{sec:examples} and
+Appendix~\ref{app:concentration}.
+
+\section*{Author contributions and use of AI}
+\begingroup\hyphenpenalty=10000\relax
+Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy,
+and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to
+proof exploration, verification scripting, and manuscript drafting.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{bk} A.~Yu. Bernshteyn and A.~V. Kostochka,
+On differences between DP-coloring and list coloring,
+\emph{Mat. Tr.} \textbf{21} (2018), no.~2, 61--71.
+English translation, \href{https://doi.org/10.3103/S1055134419030039}{\emph{Siberian Adv. Math.} \textbf{29} (2019), no.~3, 183--189}.
+\href{https://arxiv.org/abs/1705.04883}{arXiv:1705.04883}.
+
+\bibitem{bj} H. Bruhn and F. Joos,
+\href{https://doi.org/10.1017/S0963548317000244}{A stronger bound for the strong chromatic index},
+\emph{Combin. Probab. Comput.} \textbf{27} (2018), no.~1, 21--43.
+\href{https://arxiv.org/abs/1504.02583v1}{arXiv:1504.02583v1}.
+
+\bibitem{dp} Z. Dvořák and L. Postle,
+\href{https://doi.org/10.1016/j.jctb.2017.09.001}{Correspondence coloring and its application to list-coloring planar graphs without cycles of lengths 4 to 8},
+\emph{J. Combin. Theory Ser.~B} \textbf{129} (2018), 38--54.
+
+\bibitem{kahn} J. Kahn,
+\href{https://doi.org/10.1006/jcta.1996.0001}{Asymptotically good list-colorings},
+\emph{J. Combin. Theory Ser.~A} \textbf{73} (1996), no.~1, 1--59.
+
+\bibitem{kko} T. Kelly, D. Kühn and D. Osthus,
+\href{https://doi.org/10.1017/S0963548323000299}{A special case of Vu's conjecture: colouring nearly disjoint graphs of bounded maximum degree},
+\emph{Combin. Probab. Comput.} \textbf{33} (2024), no.~2, 179--195.
+
+\bibitem{mp} M. Molloy and L. Postle,
+\href{https://doi.org/10.1002/jgt.22796}{Asymptotically good edge correspondence colourings},
+\emph{J. Graph Theory} \textbf{100} (2022), no.~3, 559--577.
+\href{https://arxiv.org/abs/1808.08594}{arXiv:1808.08594}.
+
+\bibitem{mr} M. Molloy and B. Reed,
+\href{https://onlinelibrary.wiley.com/doi/10.1002/1098-2418\%28200010/12\%2917\%3A3/4\%3C376\%3A\%3AAID-RSA10\%3E3.0.CO\%3B2-0}{Near-optimal list colorings},
+\emph{Random Structures Algorithms} \textbf{17} (2000), nos.~3--4, 376--402.
+
+\bibitem{tal} M. Talagrand,
+\href{https://doi.org/10.1007/BF02699376}{Concentration of measure and isoperimetric inequalities in product spaces},
+\emph{Publ. Math. Inst. Hautes Études Sci.} \textbf{81} (1995), 73--205.
+\end{thebibliography}
+\end{document}

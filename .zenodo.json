@@ -1,0 +1,46 @@
+{
+  "title": "Quantitative correspondence coloring of nearly disjoint graphs and linear hypergraphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-10",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": [],
+      "type": "ContactPerson"
+    }
+  ],
+  "description": "<p>Let a graph be the union of pieces that meet pairwise in at most one vertex, with each vertex in at most k pieces. For fixed k ≥ 2, lists of size D + O<sub>k</sub>(D<sup>1−1/k</sup> (log(2D))<sup>5/2</sup>) suffice for correspondence coloring if each token has at most D matched neighbors in each piece. This gives the same additive bound for the correspondence chromatic index of a linear hypergraph of rank at most k and maximum degree D. For simple graphs the edge and total correspondence chromatic numbers are at most Δ + O(√Δ (log(2Δ))<sup>5/2</sup>). A constant-activation partial coloring makes only accepted proposals permanent. Exact endpoint marginal probabilities and an inclusion–exclusion comparison control the dependence between survival events. A book of triangles attains the order of the one-round product error, and an empty incident cover exhibits square-root list fluctuations.</p>",
+  "keywords": [
+    "correspondence coloring",
+    "DP-coloring",
+    "list edge coloring",
+    "linear hypergraph",
+    "nearly disjoint graphs",
+    "probabilistic method"
+  ],
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/correspondence-chromatic-index-linear-hypergraphs/releases/tag/v1.0.0",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}

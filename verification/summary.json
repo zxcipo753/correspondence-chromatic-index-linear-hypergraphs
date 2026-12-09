@@ -1,0 +1,102 @@
+{
+  "boards": [
+    {
+      "literal_proposal_states": 729,
+      "name": "K4 twisted",
+      "root_statistics": 36
+    },
+    {
+      "literal_proposal_states": 729,
+      "name": "K4 partial",
+      "root_statistics": 36
+    },
+    {
+      "literal_proposal_states": 1048576,
+      "name": "K5 shared",
+      "root_statistics": 90
+    },
+    {
+      "literal_proposal_states": 1048576,
+      "name": "K5 permuted",
+      "root_statistics": 90
+    },
+    {
+      "literal_proposal_states": 19683,
+      "name": "K3,3 identity",
+      "root_statistics": 54
+    },
+    {
+      "literal_proposal_states": 19683,
+      "name": "K3,3 twisted",
+      "root_statistics": 54
+    },
+    {
+      "literal_proposal_states": 19683,
+      "name": "K3,3 partial",
+      "root_statistics": 54
+    },
+    {
+      "literal_proposal_states": 15625,
+      "name": "inconsistent star",
+      "root_statistics": 72
+    },
+    {
+      "literal_proposal_states": 2187,
+      "name": "Fano twisted",
+      "root_statistics": 56
+    },
+    {
+      "literal_proposal_states": 2187,
+      "name": "Fano partial",
+      "root_statistics": 56
+    },
+    {
+      "literal_proposal_states": 243,
+      "name": "two-page book",
+      "root_statistics": 30
+    },
+    {
+      "literal_proposal_states": 16384,
+      "name": "three-page book",
+      "root_statistics": 63
+    },
+    {
+      "literal_proposal_states": 729,
+      "name": "padded pieces",
+      "root_statistics": 48
+    }
+  ],
+  "exceptional_destination_loss": 1600,
+  "forbidden_set_systems": 768,
+  "literal_proposal_states": 2195014,
+  "ordered_certificate_perturbations": 293061,
+  "path_comparisons": 882,
+  "path_covers": 49,
+  "perturbations_preserving_failures_and_adding_a_success": 1149,
+  "perturbations_requiring_a_witness": 55,
+  "root_statistics": 739,
+  "rounded_trajectory_transitions": 19068,
+  "status": "pass",
+  "trajectories_by_rank": {
+    "2": {
+      "occupied_shells": 11,
+      "transitions": 1477
+    },
+    "3": {
+      "occupied_shells": 17,
+      "transitions": 2449
+    },
+    "4": {
+      "occupied_shells": 25,
+      "transitions": 3569
+    },
+    "5": {
+      "occupied_shells": 33,
+      "transitions": 4719
+    },
+    "7": {
+      "occupied_shells": 45,
+      "transitions": 6854
+    }
+  }
+}
